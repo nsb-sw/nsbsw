@@ -1,0 +1,12 @@
+# plotting
+
+`#include "nsbsw/plotting/<Header>.h"`, `namespace nsbsw::plotting`. Depends on ROOT only.
+
+- `PlotStyle.h`
+  - `SetupPlotStyle`, `StyleH`
+  - `MakeSquareTwoPad` (main + ratio pad), `MakeGrid(nCol, nRow)` (cells the size of one two-pad plot), `MakeSquareCanvas`, `MakeColzCanvas`
+  - `TuneMain` / `TuneRatio` / `TuneSingle` axis styling
+  - `DrawHeader` ("CMS Internal" + right-hand text), `InfoLegend`, `DrawErrorBars`, `DrawRefLine`, `FrameX`
+- `Ranges.h`: `YRange`, `ZRange` (COLZ without empty cells), `OccupiedRange` (x range of filled bins), `GetRatioRange` (ratio pad range that ignores noisy points, log when wide)
+- `Save.h`: `MakeDir`, `MakeTimestampDir`, `SavePlot(c, dir, base, {"png", "pdf"})`
+- `Colors.h`: Hiroshige and Klimt palettes (MetBrewer) as `Color_t` functions
