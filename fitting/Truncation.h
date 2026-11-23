@@ -54,10 +54,18 @@ inline TruncResult TruncMeanInRange(TH1D *h, int binLo, int binHi) {
   if (r.nEff <= 1) {
     return r;
   }
-  h->GetXaxis()->SetRange(binLo, binHi);
+  // put back whatever range the caller had
+  TAxis *ax = h->GetXaxis();
+  const bool hadRange = ax->TestBit(TAxis::kAxisRange);
+  const int first = ax->GetFirst(), last = ax->GetLast();
+  ax->SetRange(binLo, binHi);
   r.mean = h->GetMean();
   r.sigma = h->GetRMS();
-  h->GetXaxis()->SetRange(0, 0);
+  if (hadRange) {
+    ax->SetRange(first, last);
+  } else {
+    ax->SetRange(0, 0);
+  }
   r.meanErr = r.sigma / TMath::Sqrt(r.nEff);
   r.sigmaErr = r.sigma / TMath::Sqrt(2.0 * (r.nEff - 1.0));
   r.ok = true;

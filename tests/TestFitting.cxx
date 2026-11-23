@@ -85,6 +85,15 @@ int main() {
     CHECK(std::fabs(tr.mean - 1.0) < 0.005);
     CHECK(tr.sigma < 0.1 && tr.sigma > 0.08);
 
+    // caller's axis range survives, no range stays no range
+    h.GetXaxis()->SetRange(50, 250);
+    TruncMean(&h, 0.95);
+    FitTruncGauss(&h);
+    CHECK(h.GetXaxis()->GetFirst() == 50 && h.GetXaxis()->GetLast() == 250);
+    h.GetXaxis()->SetRange(0, 0);
+    TruncMean(&h, 0.95);
+    CHECK(!h.GetXaxis()->TestBit(TAxis::kAxisRange));
+
     // Crystal Ball recovers the Gaussian core
     TF1 *cb = MakeDoubleSidedCB("cb", 0.6, 1.4);
     cb->SetParameters(h.GetMaximum(), 1.0, 0.1, 1.5, 5, 1.5, 5);
