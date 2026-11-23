@@ -3,7 +3,7 @@
 
 #include "nsbsw/fitting/CrystalBall.h"
 #include "nsbsw/fitting/FitGuards.h"
-#include "nsbsw/fitting/ResponseFits.h"
+#include "nsbsw/fitting/GaussFits.h"
 #include "nsbsw/fitting/Truncation.h"
 #include "nsbsw/hin/Binning.h"
 #include "nsbsw/hin/Forest.h"
@@ -36,7 +36,7 @@ void interpretedAll() {
     hs->Fill(x);
   }
   TH1D *h = histograms::Project1D(hs, 0);
-  const fitting::RespFit r = fitting::FitResponseCore(h);
+  const fitting::GaussFit r = fitting::FitIterGauss(h);
   plotting::TwoPad cv = plotting::MakeSquareTwoPad("cv");
   cv.main->cd();
   h->Draw();
